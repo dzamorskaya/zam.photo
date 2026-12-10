@@ -116,3 +116,21 @@ h1,h2,.footer-name,.next-title{font-family:var(--display);font-weight:650;letter
 .contact-methods > div {
   grid-template-columns: minmax(66px, 18%) minmax(0, 1fr);
 }
+
+.booking-links { display: contents; }
+.site-header .header-sms { display: none; }
+.sms-caption { display: block; color: var(--muted); }
+.sms-prompt {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 32px;
+}
+.sms-prompt p { margin: 0; }
+.inquiry-section .sms-prompt .button { width: auto; margin: 0; }
+@media (max-width: 768px) {
+  .booking-links { display: flex; align-items: center; gap: 20px; margin-top: 12px; }
+  .site-header nav .booking-links .book-link { flex: 1; margin: 0; }
+  .site-header nav .header-sms { display: inline-flex; align-items: center; min-height: 44px; }
+}

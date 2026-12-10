@@ -5,6 +5,12 @@
     "domain": "https://dariazamorskaia.com",
     "email": "dzamorskaya@icloud.com",
     "phone": "+1 424 844 7381",
+    "sms": {
+      "label": "Text me",
+      "footerLabel": "Text",
+      "caption": "Fastest reply",
+      "prompt": "Prefer texting? I usually reply within a few hours."
+    },
     "instagram": "https://instagram.com/zam.photo",
     "location": "Los Angeles, California",
     "analyticsId": "",
