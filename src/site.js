@@ -90,27 +90,13 @@ document.querySelectorAll('[data-track]').forEach(a=>a.addEventListener('click',
  const track=name=>{if(enabled)window.gtag('event',name,{page_path:location.pathname});};
  remove('zam-inquiry-pending');
  if(document.body.dataset.page==='inquiry-confirmation')remove(key);
- document.querySelectorAll('a[href="/contact/#inquiry"]').forEach(a=>a.addEventListener('click',()=>{
-  const serviceType={'portrait-photographer-los-angeles':'Portrait','headshots-los-angeles':'Headshots','personal-branding-photographer-los-angeles':'Personal Branding','fashion-editorial-photographer-los-angeles':'Fashion / Editorial','commercial-photography-los-angeles':'Commercial'}[location.pathname.split('/')[1]];
-  const value=a.dataset.inquiryType||serviceType||'';
-  if(value){write('zam-inquiry-type',{time:Date.now(),value});if(form){form.elements.type.value=value;form.elements.type.dispatchEvent(new Event('change'));}}
- }));
  if(!form)return;
- const status=document.querySelector('#form-status'),commercial=document.querySelector('#commercial-fields');
+ const status=document.querySelector('#form-status');
  const showError=()=>{status.setAttribute('role','alert');status.textContent='Something went wrong. Please try again or email me directly at dzamorskaya@icloud.com.';status.focus();};
  const controls=[...form.querySelectorAll('.form-grid input,.form-grid textarea,.form-grid select')];
  const draft=read(key);
  if(fresh(draft)){controls.forEach(el=>{if(el.type==='checkbox')el.checked=draft.values?.[el.name]===true;else if(typeof draft.values?.[el.name]==='string')el.value=draft.values[el.name];});}else remove(key);
- const requestedType=read('zam-inquiry-type');
- if(fresh(requestedType))form.elements.type.value=requestedType.value;
- const queryType=new URLSearchParams(location.search).get('type');
- if([...form.elements.type.options].some(option=>option.value===queryType))form.elements.type.value=queryType;
  remove('zam-inquiry-type');
- function commercialFields(){const show=form.elements.type.value==='Commercial';commercial.hidden=!show;commercial.disabled=!show;}
- commercialFields();form.elements.type.addEventListener('change',commercialFields);
- const flexible=form.elements.flexible_dates,date=form.elements.date;
- function flexibleDates(){date.disabled=flexible.checked;}
- flexibleDates();flexible.addEventListener('change',flexibleDates);
  function save(){write(key,{time:Date.now(),values:Object.fromEntries(controls.map(el=>[el.name,el.type==='checkbox'?el.checked:el.value]))});}
  let started=false;
  form.addEventListener('input',()=>{save();if(!started){started=true;track('contact_form_start');}});

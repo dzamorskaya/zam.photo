@@ -98,9 +98,9 @@ test('Inquiry form retains native fallback and supports inline confirmation with
  const d=structuredClone(data);d.settings.formEnabled=true;
  const html=renderSite(d,manifest).get('/contact/');
  assert.ok(html.includes('action="https://formsubmit.co/dzamorskaya@icloud.com" method="POST"'));
- for(const name of ['name','email','type','message','_honey','submitted_at'])assert.ok(html.includes(`name="${name}"`));
+ for(const name of ['name','contact','message','_honey','submitted_at'])assert.ok(html.includes(`name="${name}"`));
  assert.ok(!html.includes('name="_autoresponse"'));assert.ok(html.includes('id="inquiry-success" hidden'));
- assert.ok(!html.includes('name="_captcha"'));assert.ok(html.includes('fieldset class="commercial-fields"'));
+ assert.ok(!html.includes('name="_captcha"'));assert.ok(!html.includes('id="commercial-fields"'));
  d.settings.formEnabled=false;assert.ok(renderSite(d,manifest).get('/contact/').includes('type="submit" disabled'));
  assert.ok(pages.get('/contact/thank-you/').includes('Your inquiry is on its way.'));
  assert.ok(pages.get('/contact/thank-you/').includes('noindex,follow'));
@@ -114,9 +114,9 @@ test('Final UX cleanup keeps publications inert and booking links at the inquiry
   }
  }
  const contact=pages.get('/contact/');
- assert.match(contact,/id="commercial-fields" hidden disabled/);
- assert.match(contact,/Tell me about your project/);
- assert.match(contact,/My dates are flexible/);
+ assert.match(contact,/name="contact"[^>]*required/);
+ assert.match(contact,/What kind of shoot and when/);
+ for(const name of ['email','type','date','flexible_dates','instagram'])assert.ok(!contact.includes(`name="${name}"`));
  assert.ok(!contact.includes('The commercial details section is optional'));
  assert.ok(!pages.get('/work/').includes('Let’s discuss your session.'));
 });
