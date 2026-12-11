@@ -855,7 +855,7 @@
     },
     {
       "question": "Do I need modelling experience?",
-      "answer": "No. I help with direction, posing and visual planning throughout the shoot."
+      "answer": "No. I help with posing during the whole shoot. Before the session we go over everything together: outfits, location and the look you want. So there's nothing to worry about."
     },
     {
       "question": "How far ahead should I book?",
@@ -876,6 +876,30 @@
     {
       "question": "How do I book?",
       "answer": "Send an inquiry with the type of shoot, your preferred timing and your ideas. I’ll reply with availability, pricing and the next steps. Your booking and final scope are confirmed personally."
+    },
+    {
+      "question": "How long is a session?",
+      "answer": "It depends on the package: from 45 minutes for headshots to 2–3 hours for fashion. Details for each package are on the Pricing page."
+    },
+    {
+      "question": "When do you shoot?",
+      "answer": "Any time we agree on. Just tell me what works for you."
+    },
+    {
+      "question": "What should I wear? Can I bring more than one outfit?",
+      "answer": "Yes, 2–3 outfits depending on the package. Solid colors work best. We'll go over your outfits together before the shoot."
+    },
+    {
+      "question": "Is there a deposit?",
+      "answer": "Yes, 50% to book your date, by PayPal or Zelle. The rest on the day of the shoot."
+    },
+    {
+      "question": "What if it rains or I need to reschedule?",
+      "answer": "Weather reschedules are free. For other changes, please let me know 48 hours ahead."
+    },
+    {
+      "question": "Do you shoot headshots for actors and models?",
+      "answer": "Yes, natural-light headshots for portfolios and agencies."
     }
   ]
 }
