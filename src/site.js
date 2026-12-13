@@ -4,11 +4,16 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav?.classList.cont
 const filters=[...document.querySelectorAll('[data-filter]')],gallery=document.querySelector('[data-gallery]');
 filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));gallery.querySelectorAll('[data-category]').forEach(item=>{item.hidden=button.dataset.filter!=='all'&&item.dataset.category!==button.dataset.filter;});}));
 const dialog=document.querySelector('#lightbox');let current=0,links=[],opener;
-const show=()=>{const a=links[current];if(!a)return;dialog.querySelector('img').src=a.href;dialog.querySelector('img').alt=a.querySelector('img').alt;dialog.querySelector('p').textContent=`${a.dataset.title} — ${current+1} / ${links.length}`;dialog.querySelectorAll('.lightbox-prev,.lightbox-next').forEach(b=>b.hidden=links.length<2);};
+const show=()=>{const a=links[current];if(!a)return;
+if(enabled)window.gtag('event','photo_view',{page_path:location.pathname,photo_name:a.dataset.title});
+dialog.querySelector('img').src=a.href;dialog.querySelector('img').alt=a.querySelector('img').alt;dialog.querySelector('p').textContent=`${a.dataset.title} — ${current+1} / ${links.length}`;dialog.querySelectorAll('.lightbox-prev,.lightbox-next').forEach(b=>b.hidden=links.length<2);};
 document.querySelectorAll('[data-lightbox]').forEach(a=>a.addEventListener('click',e=>{if(!dialog.showModal)return;e.preventDefault();opener=a;links=[...a.closest('.photo-grid,[data-lightbox-group]').querySelectorAll('[data-lightbox]')].filter(v=>!v.closest('[hidden]'));current=links.indexOf(a);show();dialog.showModal();document.body.style.overflow='hidden';}));
 const advance=n=>{current=(current+n+links.length)%links.length;show();};
 dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close());dialog.querySelector('.lightbox-prev').addEventListener('click',()=>advance(-1));dialog.querySelector('.lightbox-next').addEventListener('click',()=>advance(1));dialog.addEventListener('close',()=>{document.body.style.overflow='';opener?.focus();});dialog.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();advance(1);}if(e.key==='ArrowLeft'){e.preventDefault();advance(-1);}});let touchX;dialog.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX;},{passive:true});dialog.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>65)advance(delta<0?1:-1);},{passive:true});
-const id=document.body.dataset.analytics,consent=document.querySelector('#consent');let enabled=false;
+// Never send preview traffic to the live property.
+const id=['dariazamorskaia.com','www.dariazamorskaia.com'].includes(location.hostname)
+  ? document.body.dataset.analytics : '';
+const consent=document.querySelector('#consent');let enabled=false;
 const readChoice=()=>{try{return localStorage.getItem('zam-analytics');}catch{return 'no';}};
 function enable(){if(enabled||!/^G-[A-Z0-9]+$/.test(id))return;enabled=true;window.dataLayer=window.dataLayer||[];window.gtag=function(){window.dataLayer.push(arguments);};window.gtag('js',new Date());window.gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false});const script=document.createElement('script');script.async=true;script.src=`https://www.googletagmanager.com/gtag/js?id=${id}`;document.head.append(script);if(document.body.dataset.page==='project')window.gtag('event','portfolio_project_view',{page_path:location.pathname});if(document.body.dataset.page==='pricing')window.gtag('event','pricing_view',{page_path:location.pathname});}
 if(id){if(readChoice()==='yes')enable();else if(readChoice()!=='no')consent.hidden=false;}
