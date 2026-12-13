@@ -134,3 +134,5 @@ h1,h2,.footer-name,.next-title{font-family:var(--display);font-weight:650;letter
   .site-header nav .booking-links .book-link { flex: 1; margin: 0; }
   .site-header nav .header-sms { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+.service-hero.no-image{display:block;padding:84px 6vw 96px}.service-hero.no-image>div{max-width:900px}@media(max-width:700px){.service-hero.no-image{padding:35px 6vw 55px}}
