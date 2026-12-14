@@ -136,3 +136,16 @@ h1,h2,.footer-name,.next-title{font-family:var(--display);font-weight:650;letter
 }
 
 .service-hero.no-image{display:block;padding:84px 6vw 96px}.service-hero.no-image>div{max-width:900px}@media(max-width:700px){.service-hero.no-image{padding:35px 6vw 55px}}
+
+.review-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5vw;align-items:start}
+.review-intro p{max-width:570px;font-size:clamp(17px,1.5vw,21px);line-height:1.65;margin:0 0 20px}
+.review-form-section form{max-width:900px}
+.review-form-section .section-heading{max-width:700px;margin-bottom:44px}
+.review-form-section .section-heading p{max-width:570px;line-height:1.65}
+.review-consent{display:flex;align-items:flex-start;gap:14px;max-width:790px;margin-top:28px;line-height:1.55;cursor:pointer;font-size:15px}
+.review-consent input{width:20px;height:20px;flex:none;margin:3px 0 0;accent-color:var(--ink)}
+.review-consent input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.review-form-section .button{margin-top:16px;min-height:52px}
+.review-email-option{margin-top:36px;font-size:14px}
+.review-email-option a{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){.review-intro{grid-template-columns:1fr;gap:25px}.review-form-section .button{width:100%;justify-content:center}.review-form-section .section-heading{margin-bottom:32px}}

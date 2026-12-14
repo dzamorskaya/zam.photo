@@ -26,7 +26,7 @@ export async function build(out=join(root,'.preview')) {
  for(const f of ['site.css','site.js','mark.svg'])await cp(join(root,'src',f),join(out,'assets',f));
  await writeFile(join(out,'404.html'),pages.get('/404/'));
  await writeFile(join(out,'robots.txt'),`User-agent: *\nAllow: /\nDisallow: /admin\nSitemap: ${d.settings.domain}/sitemap.xml\n`);
- await writeFile(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages.keys()].filter(p=>p!=='/404/'&&p!=='/contact/thank-you/').map(p=>`<url><loc>${d.settings.domain}${p}</loc></url>`).join('')}</urlset>`);
+ await writeFile(join(out,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...pages].filter(([,html])=>!html.includes('<meta name="robots" content="noindex,follow">')).map(([p])=>`<url><loc>${d.settings.domain}${p}</loc></url>`).join('')}</urlset>`);
  await writeFile(join(out,'.generated.json'),JSON.stringify([...pages.keys()]));await writeFile(join(out,'.nojekyll'),'');
  return pages.size;
 }

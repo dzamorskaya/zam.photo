@@ -85,6 +85,31 @@ document.querySelectorAll('[data-track]').forEach(a=>a.addEventListener('click',
   schedule();
 })();
 
+// Feedback is emailed to the owner for review; it is never published by this form.
+(() => {
+ const form=document.querySelector('#review-form');if(!form)return;
+ const status=document.querySelector('#review-status'),button=form.querySelector('button[type="submit"]');
+ let sending=false;
+ form.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(sending||!form.reportValidity())return;
+  if(!navigator.onLine){status.setAttribute('role','alert');status.textContent='You appear to be offline. Please try again or email Daria directly.';status.focus();return;}
+  form.elements.submitted_at.value=new Date().toISOString();
+  const payload=Object.fromEntries(new FormData(form));delete payload._next;
+  const endpoint=new URL(form.action);endpoint.pathname='/ajax'+endpoint.pathname;
+  sending=true;button.disabled=true;form.setAttribute('aria-busy','true');
+  status.setAttribute('role','status');status.textContent='Sending your feedback…';
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+   const response=await fetch(endpoint.href,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
+   const result=await response.json();
+   if(!response.ok||!(result.success===true||result.success==='true'))throw Error('Submission was not accepted');
+   form.hidden=true;const confirmation=document.querySelector('#review-success');confirmation.hidden=false;confirmation.focus({preventScroll:true});confirmation.scrollIntoView({behavior:'instant',block:'center'});
+  }catch{status.setAttribute('role','alert');status.textContent='Your feedback was not sent. Please try again or email Daria directly.';status.focus();}
+  finally{clearTimeout(timer);sending=false;button.disabled=false;form.removeAttribute('aria-busy');}
+ });
+})();
+
 // Inquiry drafts live only in this tab and expire after two hours.
 (() => {
  const form=document.querySelector('#inquiry-form'), key='zam-inquiry-draft';

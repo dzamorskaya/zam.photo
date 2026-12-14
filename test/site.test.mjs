@@ -61,6 +61,26 @@ test('Direct contact links include email, Instagram and callable phone',()=>{
 test('No unconfirmed testimonials or removed positioning on any public page',()=>{
  for(const [path,html]of pages){assert.ok(!/Sofia M\.|James K\.|Elena (?:&amp;|&) Marcus|\bcouples\b|love story|\bengagement\b|\bwedding\b/i.test(html),path);assert.ok(!html.includes('class="quotes"'),path);}
 });
+test('Feedback stays private until consent and approval; collection page has an honest empty state',async()=>{
+ const empty=pages.get('/reviews/');
+ assert.ok(empty.includes('noindex,follow'));
+ assert.ok(empty.includes('id="review-form"'));
+ assert.ok(empty.includes('name="permission_to_publish" value="Yes" required'));
+ assert.ok(empty.includes('https://formsubmit.co/dzamorskaya@icloud.com'));
+ assert.ok(!empty.includes('<blockquote>'));
+ assert.ok(!pages.get('/').includes('class="quotes"'));
+ const sitemap=await readFile(join(root,'.preview/sitemap.xml'),'utf8');
+ assert.ok(!sitemap.includes('/reviews/'));
+ const d=structuredClone(data);
+ d.testimonials=[{id:'genuine',name:'Alex M.',type:'Portrait session',category:'portrait',quote:'I felt comfortable during the shoot.',approved:true,published:true,consent:false}];
+ let rendered=renderSite(d,manifest);
+ assert.ok(!rendered.get('/reviews/').includes('Alex M.'));
+ d.testimonials[0].consent=true;
+ rendered=renderSite(d,manifest);
+ assert.ok(rendered.get('/reviews/').includes('Alex M.'));
+ assert.ok(rendered.get('/').includes('I felt comfortable during the shoot.'));
+ assert.ok(!rendered.get('/reviews/').includes('noindex,follow'));
+});
 test('Pricing only displays owner-approved amounts and commercial stays quote-based',()=>{
  const d=structuredClone(data);d.services[0].price='Starting at $999';d.services[0].priceApproved=false;
  let p=renderSite(d,manifest);assert.ok(!p.get('/pricing/').includes('$999'));
